@@ -1,0 +1,286 @@
+/* Fontes hospedadas no próprio site (antes: Google Fonts) — chegam junto com a página, sem troca tardia que mexe o layout. */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/figtree-normal-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/figtree-normal-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/fraunces-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/fraunces-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/fraunces-normal-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/fraunces-normal-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0e0e10;
+  --panel: #1a1a1d;
+  --paper: #f5f3ef;
+  --stone: #9a948a;
+  --line: rgba(245, 243, 239, 0.14);
+  --line-strong: rgba(245, 243, 239, 0.32);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --nav-h: 72px;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: var(--ink);
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: Figtree, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* Barra de rolagem no tom da página */
+  html {
+    scrollbar-color: #3a3a3f var(--ink);
+    scrollbar-width: thin;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3a3a3f;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 40px);
+  }
+  .section {
+    padding-block: clamp(72px, 9vw, 120px);
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  /* Número grande vazado (benefícios) */
+  .numeral-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-strong);
+    transition: -webkit-text-stroke-color 240ms ease;
+  }
+  .group:hover .numeral-outline {
+    -webkit-text-stroke-color: var(--stone);
+  }
+  /* Cantos em "+" das molduras finas */
+  .crosshair {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    pointer-events: none;
+  }
+  .crosshair::before,
+  .crosshair::after {
+    content: '';
+    position: absolute;
+    background: var(--stone);
+  }
+  .crosshair::before {
+    left: 6px;
+    top: 0;
+    width: 1px;
+    height: 13px;
+  }
+  .crosshair::after {
+    top: 6px;
+    left: 0;
+    width: 13px;
+    height: 1px;
+  }
+}
+
+/* FAQ: abertura animada do <details> onde o navegador suporta */
+@supports (interpolate-size: allow-keywords) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      block-size 320ms var(--ease-out),
+      opacity 240ms ease,
+      content-visibility 320ms allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+.faq-item summary {
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item .faq-icon {
+  transition: transform 280ms var(--ease-out);
+}
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content,
+  .faq-item .faq-icon {
+    transition: none !important;
+  }
+}
+
+/* ---------- Camada de movimento ---------- */
+
+/* Lenis controla o scroll: o smooth nativo do CSS brigaria com ele. */
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Cursor customizado ativo (só desktop com mouse): esconde o nativo. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+/* Faixa "Sites que vendem": só CSS, em transform, linear e infinita. */
+.marquee {
+  overflow: hidden;
+  padding-block: clamp(20px, 3vw, 32px);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(24px, 3.5vw, 48px);
+  padding-right: clamp(24px, 3.5vw, 48px);
+  font-family: theme('fontFamily.display');
+  font-size: clamp(34px, 5.6vw, 76px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  color: var(--paper);
+}
+.marquee-item:nth-child(even) {
+  font-style: italic;
+  color: var(--stone);
+}
+.marquee-dot {
+  width: 0.16em;
+  height: 0.16em;
+  border-radius: 999px;
+  background: var(--stone);
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Moldura do hero no toque: flutuação ociosa de poucos px. */
+.hero-float {
+  animation: hero-float 6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+@keyframes hero-float {
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .hero-float {
+    animation: none;
+  }
+}
