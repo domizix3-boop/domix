@@ -7,7 +7,7 @@ const STORAGE_KEY = 'domix-lang';
 function readStoredLang() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return saved === 'es' || saved === 'pt' ? saved : 'pt';
+    return saved && Object.hasOwn(copy, saved) ? saved : 'pt';
   } catch {
     return 'pt';
   }
